@@ -80,16 +80,18 @@ export default function Header({
 
   return (
     <header className="w-full relative">
-      <div className="w-full flex-col lg:flex-row justify-between items-start gap-4 p-4 sm:p-6 md:pt-16 md:pb-8 md:px-8 lg:pr-[68px] lg:pl-[38px] flex overflow-visible relative">
-        <div className="flex items-center gap-4 min-w-fit">
-          <div>
-            <h1 className="text-2xl font-semibold text-gray-900">{Name}</h1>
-            <p className="text-sm text-gray-600">{role}</p>
+      <div className="flex w-full min-w-0 flex-col items-stretch justify-between gap-4 overflow-visible p-4 pt-5 sm:p-6 md:px-8 md:pb-8 md:pt-16 lg:flex-row lg:items-start lg:pl-[38px] lg:pr-[68px]">
+        <div className="flex min-w-0 items-center gap-4">
+          <div className="min-w-0">
+            <h1 className="truncate text-xl font-semibold text-gray-900 sm:text-2xl">
+              {Name}
+            </h1>
+            <p className="truncate text-sm text-gray-600">{role}</p>
           </div>
         </div>
 
         {/* Center - Search */}
-        <div className="flex-1 w-full max-w-md">
+        <div className="hidden w-full max-w-md flex-1 lg:block">
           <div
             className={`relative flex items-center h-12 px-5 rounded-2xl border transition-all duration-200 bg-gray-50 ${
               isSearchFocused
@@ -108,19 +110,19 @@ export default function Header({
         </div>
 
         {/* Right - Referral & Share */}
-        <div className="flex flex-col items-end lg:items-start w-full lg:w-auto lg:min-w-[340px]">
-          <div className="flex items-center gap-2 mb-3">
+        <div className="flex w-full min-w-0 flex-col items-stretch lg:w-auto lg:min-w-[340px] lg:items-start">
+          <div className="mb-3 flex items-center gap-2">
             <p className="text-sm font-medium text-gray-700">
               Your Referral Link
             </p>
           </div>
 
           {/* URL Display */}
-          <div className="bg-gray-50 border border-gray-200 rounded-2xl px-4 py-3 w-full mb-4 font-mono text-sm text-gray-700 break-all">
+          <div className="mb-4 w-full break-all rounded-2xl border border-gray-200 bg-gray-50 px-4 py-3 font-mono text-xs text-gray-700 sm:text-sm">
             {referralUrl}
           </div>
 
-          <div className="flex gap-3 w-full">
+          <div className="flex w-full gap-3">
             {/* Copy Button */}
             <button
               onClick={handleCopy}
@@ -143,7 +145,7 @@ export default function Header({
             <div className="relative" ref={menuRef}>
               <button
                 onClick={() => setShowShareMenu(!showShareMenu)}
-                className="flex items-center justify-center gap-2 bg-gray-800 hover:bg-black text-white font-medium py-3.5 px-6 rounded-2xl transition-all active:scale-95 min-w-[110px]"
+                className="flex min-w-[96px] items-center justify-center gap-2 rounded-2xl bg-gray-800 px-4 py-3.5 font-medium text-white transition-all hover:bg-black active:scale-95 sm:px-6"
               >
                 <BiShareAlt className="w-5 h-5" />
                 Share
@@ -151,7 +153,7 @@ export default function Header({
 
               {/* Share Dropdown Menu - Horizontal */}
               {showShareMenu && (
-                <div className="absolute top-full right-0 mt-2 bg-white rounded-2xl shadow-xl border border-gray-100 p-3 min-w-[320px] z-[9999]">
+                <div className="absolute right-0 top-full z-[9999] mt-2 w-[min(20rem,calc(100vw-2rem))] rounded-2xl border border-gray-100 bg-white p-3 shadow-xl">
                   <p className="px-2 py-1 text-xs font-semibold text-gray-500 border-b mb-2">
                     Share via
                   </p>

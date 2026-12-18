@@ -102,34 +102,36 @@ export default function SideBar() {
   // Mobile Sidebar Component
   const MobileSidebar = () => (
     <>
-      <button
-        onClick={() => setMobileMenuOpen(true)}
-        className="lg:hidden fixed top-4 left-0 z-50 p-2 rounded-md focus:outline-none"
-      >
-        <div className="w-6 h-0.5 bg-black"></div>
-        <div className="w-6 h-0.5 bg-black my-1.5"></div>
-        <div className="w-6 h-0.5 bg-black"></div>
-      </button>
+      <header className="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between border-b border-gray-100 bg-white px-3 lg:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileMenuOpen((open) => !open)}
+          className="flex h-10 w-10 items-center justify-center rounded-full focus:outline-none"
+          aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+        >
+          {mobileMenuOpen ? (
+            <span className="text-xl leading-none text-[#032147]">✕</span>
+          ) : (
+            <span className="flex flex-col gap-1.5">
+              <span className="block h-0.5 w-5 bg-[#032147]"></span>
+              <span className="block h-0.5 w-5 bg-[#032147]"></span>
+              <span className="block h-0.5 w-5 bg-[#032147]"></span>
+            </span>
+          )}
+        </button>
+        <img src="/andron.svg" alt="Adron Homes" className="h-8 w-auto" />
+        <span className="h-10 w-10" aria-hidden="true"></span>
+      </header>
 
       {mobileMenuOpen && (
         <>
           <div
-            className="fixed inset-0 bg-[#79B833] opacity-10 z-40 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-14 z-40 bg-[#032147]/20 lg:hidden"
             onClick={() => setMobileMenuOpen(false)}
           ></div>
 
-          <div className="fixed inset-y-0 left-0 w-64 bg-white z-50 transform transition-transform duration-300 ease-in-out lg:hidden">
-            <div className="w-full pl-4 pt-12 pr-[20px]">
-              <div className="flex justify-between items-center mb-6">
-                <img src="/andron.svg" alt="andron" className="max-w-[100px]" />
-                <button
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="p-2 text-gray-500 hover:text-gray-700"
-                >
-                  ✕
-                </button>
-              </div>
-
+          <div className="fixed bottom-0 left-0 top-14 z-[45] w-64 bg-white shadow-lg lg:hidden">
+            <div className="h-full w-full overflow-y-auto px-4 pb-8 pt-6 pr-[20px]">
               <div className="space-y-[40px]">
                 {navItems.map((item, index) => {
                   const Icon = item.icon;

@@ -137,7 +137,7 @@ export default function MarketersDashboard() {
   };
   
   return (
-    <div className="mb-[52px] relative">
+    <div className="relative mb-[52px] min-w-0 max-w-full overflow-x-hidden">
       <Header
         copyCode={data?.marketer?.referral_code}
         role={data?.marketer?.referral_code} 
@@ -147,7 +147,7 @@ export default function MarketersDashboard() {
 
       <div className="space-y-[6px]">
         {/* First Row - Original Cards */}
-        <div className="grid lg:grid-cols-4 gap-[10px] lg:pl-[38px] lg:pr-[68px] pl-[15px] pr-[15px]">
+        <div className="grid grid-cols-1 gap-[10px] pl-[15px] pr-[15px] sm:grid-cols-2 lg:grid-cols-4 lg:pl-[38px] lg:pr-[68px]">
           <GreenCardMarketer
             currency={true}
             value={data?.total_paid_amount?.toLocaleString() || "0"}
@@ -182,7 +182,7 @@ export default function MarketersDashboard() {
           />
       
         </div>
-        <div className="lg:pl-[38px] lg:pr-[68px] pl-[15px] pr-[15px] mt-[26px]">
+        <div className="mt-[26px] min-w-0 pl-[15px] pr-[15px] lg:pl-[38px] lg:pr-[68px]">
           <ReusableTable
             tabs={tabs}
             searchPlaceholder="Search Customer"

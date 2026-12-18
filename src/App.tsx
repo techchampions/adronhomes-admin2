@@ -385,7 +385,7 @@ const AppLayout = ({ children }: AppLayoutProps) => {
           )}
         </div>
       )}
-      <div className="w-full">
+      <div className={`min-w-0 w-full flex-1 ${isMarketerRoute ? "overflow-x-hidden pt-14 lg:pt-0" : ""}`}>
         {children}
         <ImpersonationFloatingButton />
       </div>
