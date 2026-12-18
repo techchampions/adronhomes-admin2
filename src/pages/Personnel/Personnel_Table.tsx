@@ -109,13 +109,13 @@ export default function UsersTableComponent({ userData }: UsersTableProps) {
 
   useEffect(() => {
     if (deletesuccess && personelToDelete) {
-      toast.success("Property deleted successfully!");
+      toast.success("Personnel deleted successfully.");
       dispatch(personnels({ role: option.value }));
       handleCloseDeleteModal();
     }
 
     if (deleteerror) {
-      toast.error(deleteerror || "Failed to delete property");
+      toast.error(deleteerror || "Failed to delete personnel");
     }
   }, [deletesuccess, deleteerror, dispatch, personelToDelete]);
 
@@ -152,7 +152,7 @@ export default function UsersTableComponent({ userData }: UsersTableProps) {
   const handleConfirmDelete = async () => {
     if (personelToDelete) {
       await dispatch(
-        DeletePersonel({ propertyId: personelToDelete.id.toString() }),
+        DeletePersonel({ personnelId: personelToDelete.id.toString() }),
       );
     }
   };
@@ -460,7 +460,7 @@ export default function UsersTableComponent({ userData }: UsersTableProps) {
         />
       )}
 
-      {/* delete property */}
+      {/* delete personnel */}
       {isDeleteModalOpen && personelToDelete && (
         <ConfirmationModal
           isOpen={isDeleteModalOpen}
