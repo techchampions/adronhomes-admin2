@@ -39,6 +39,11 @@ interface UsersTableProps {
   userData: UsersTable[];
 }
 
+const protectedAdminEmails = ["testingadron@gmail", "testingadron@gmail.com"];
+
+const isProtectedAdmin = (email?: string) =>
+  protectedAdminEmails.includes((email || "").trim().toLowerCase());
+
 // Role mapping for dashboard routes
 const roleRoutes: Record<number, string> = {
   1: "/dashboard",
@@ -136,6 +141,10 @@ export default function UsersTableComponent({ userData }: UsersTableProps) {
   };
 
   const handleDeleteClick = (user: User) => {
+    if (isProtectedAdmin(user.email)) {
+      toast.error("This admin account cannot be deleted");
+      return;
+    }
     setPersonelToDelete(user);
     setIsDeleteModalOpen(true);
   };
@@ -399,9 +408,16 @@ export default function UsersTableComponent({ userData }: UsersTableProps) {
                           />
                         </button>
                         <button
+                          type="button"
                           aria-label="Delete personnel"
+                          disabled={isProtectedAdmin(user.user?.email)}
+                          title={
+                            isProtectedAdmin(user.user?.email)
+                              ? "This admin account cannot be deleted"
+                              : "Delete personnel"
+                          }
                           onClick={() => handleDeleteClick(user.user)}
-                          className="hover:opacity-80 transition-opacity"
+                          className="transition-opacity enabled:hover:opacity-80 disabled:cursor-not-allowed disabled:opacity-30"
                         >
                           <img
                             src="mingcute_delete-fill.svg"

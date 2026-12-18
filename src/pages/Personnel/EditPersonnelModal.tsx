@@ -32,7 +32,7 @@ interface EditPersonnelFormValues {
 }
 
 const roleOptions = [
-  // { value: "1", label: "Admin" },
+  { value: "1", label: "Admin" },
   { value: "2", label: "Marketer" },
   { value: "3", label: "Director" },
   { value: "4", label: "Accountant" },

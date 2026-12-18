@@ -229,9 +229,9 @@ export function MatrixCard({
   currency = false,
 }: MatrixCardGreenProps) {
   return (
-    <div className="bg-white  h-full  py-[24px] lg:pl-[24px] pl-[12px] rounded-[20px] relative">
-      <div className=" md:text-[14px]  text-[10px] font-[350] leading-[100%] tracking-[0%] text-dark mb-[16px]">
-        <p>{title}</p>
+    <div className="relative h-full min-w-0 rounded-[20px] bg-white py-[24px] pl-[12px] pr-3 lg:pl-[24px]">
+      <div className="mb-[16px] text-[12px] font-[350] leading-snug tracking-[0%] text-dark md:text-[14px]">
+        <p className="break-words pr-2">{title}</p>
       </div>
       <div className="font-gotham md:text-[30px]  text-[20px]  font-[350] items-center text-dark mb-[10px] flex group">
         {currency && <span className="md:text-[20px] text-[10px]">₦</span>}{" "}
@@ -242,7 +242,7 @@ export function MatrixCard({
           {value.toLocaleString()}
         </div>
       </div>
-      <div className="font-gotham md:text-[14px] pr-2   text-[10px] font-[325] leading-[100%] tracking-[0%] text-dark">
+      <div className="pr-2 font-gotham text-[12px] font-[325] leading-snug tracking-[0%] text-dark md:text-[14px]">
         <p>
           <span className="font-[325] text-[#767676] ">{change}</span>
         </p>
@@ -271,10 +271,10 @@ export function GreenCardMarketer({
   handleClickView,
 }: MatrixCardGreensProps) {
   return (
-    <div className="bg-[#57713A] h-full py-[24px] lg:pl-[24px] pl-[12px] rounded-[20px] relative">
-      <div className="font-gotham md:text-[14px] flex text-[10px] font-[350] leading-[100%] tracking-[0%] text-white mb-[16px] justify-between pr-4">
-        <p >{title}</p>
-        <p className="cursor-pointer text-[10px] ml-4" onClick={() => handleClickView?.()}>{view}</p>
+    <div className="relative h-full min-w-0 rounded-[20px] bg-[#57713A] py-[24px] pl-[12px] pr-3 lg:pl-[24px]">
+      <div className="mb-[16px] flex items-start justify-between gap-3 pr-1 font-gotham text-[12px] font-[350] leading-snug tracking-[0%] text-white md:text-[14px]">
+        <p className="min-w-0 break-words">{title}</p>
+        <p className="shrink-0 cursor-pointer text-[12px]" onClick={() => handleClickView?.()}>{view}</p>
       </div>
       <div className="font-gotham md:text-[30px] text-[20px] font-[350] items-center text-white mb-[10px] flex group cursor-pointer">
         {currency && <span className="md:text-[20px] text-[10px]">₦</span>}
@@ -284,7 +284,7 @@ export function GreenCardMarketer({
           {value.toLocaleString()}
         </div>
       </div>
-      <div className="font-gotham md:text-[14px] pr-2 text-[10px] font-[325] leading-[100%] tracking-[0%] text-white">
+      <div className="pr-2 font-gotham text-[12px] font-[325] leading-snug tracking-[0%] text-white md:text-[14px]">
         <p><span className="font-[325]">{change}</span></p>
       </div>
     </div>
@@ -318,11 +318,11 @@ export function ClickTrackingCard({
   ];
 
   return (
-    <div className="lg:pl-[38px] lg:pr-[68px] pl-[15px] pr-[15px] pb-6 md:pb-2">
-      <div className="bg-gradient-to-r from-gray-50 to-white rounded-2xl border border-gray-100 px-4 md:px-6 py-3 md:py-4">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+    <div className="min-w-0 px-[15px] pb-6 md:pb-2 lg:pl-[38px] lg:pr-[68px]">
+      <div className="rounded-2xl border border-gray-100 bg-gradient-to-r from-gray-50 to-white px-4 py-3 md:px-6 md:py-4">
+        <div className="flex flex-col items-stretch justify-between gap-4 md:flex-row md:items-center">
           {/* Left - Title */}
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M15 15L21 21M18 9C18 13.9706 13.9706 18 9 18C4.02944 18 0 13.9706 0 9C0 4.02944 4.02944 0 9 0C13.9706 0 18 4.02944 18 9Z" 
                 stroke="#57713A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
@@ -339,7 +339,7 @@ export function ClickTrackingCard({
           </div>
 
           {/* Center - Stats in a row with circular indicators */}
-          <div className="flex items-center gap-6 md:gap-8">
+          <div className="grid w-full grid-cols-2 gap-3 sm:grid-cols-4 md:flex md:w-auto md:items-center md:gap-8">
             {stats.map((stat, idx) => (
               <div 
                 key={idx} 
