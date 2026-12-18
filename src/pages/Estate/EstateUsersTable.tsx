@@ -68,7 +68,7 @@ export default function EstateUsersTable({ data, estateId }: EstateUsersTablePro
     setRemoveLoading(true);
     try {
       const response = await dispatch(
-        removeUserFromEstate({ userId: userToRemove.id }),
+        removeUserFromEstate({ userId: userToRemove.id, estateId }),
       ).unwrap();
       toast.success(response.message || "User removed from estate");
       await dispatch(fetchEstateUsers({ estateId, page: pagination.currentPage }));

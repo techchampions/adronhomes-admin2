@@ -14,7 +14,7 @@ import api from "../middleware";
 export interface deleteResponse {
   status: "success";
   success: true;
-  propertyId: string;
+  personnelId: string;
   message?: string;
 }
 
@@ -27,11 +27,11 @@ const BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const DeletePersonel = createAsyncThunk<
   deleteResponse,
-  { propertyId: string }, // Changed from UpdateId to propertyId for clarity
+  { personnelId: string },
   { rejectValue: ErrorResponse; state: RootState }
 >(
-  "property/DeleteProperty",
-  async ({ propertyId }, { rejectWithValue }) => {
+  "personnel/DeletePersonnel",
+  async ({ personnelId }, { rejectWithValue }) => {
     const token = Cookies.get('token');
     
     if (!token) {
@@ -43,7 +43,7 @@ export const DeletePersonel = createAsyncThunk<
 
     try {
       const response = await api.delete<deleteResponse>(
-        `${BASE_URL}/api/admin/delete-personnel/${propertyId}`,
+        `${BASE_URL}/api/admin/delete-personnel/${personnelId}`,
         {
           headers: {
             'Content-Type': 'multipart/form-data',
@@ -67,7 +67,7 @@ export const DeletePersonel = createAsyncThunk<
         const errorMessage = axiosError.response.data.message || 
           (axiosError.response.data.errors 
             ? Object.values(axiosError.response.data.errors).flat().join(', ')
-            : "Failed to create property");
+            : "Failed to delete personnel");
         
         toast.error(errorMessage);
         return rejectWithValue(axiosError.response.data);

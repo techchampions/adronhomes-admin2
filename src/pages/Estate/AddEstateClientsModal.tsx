@@ -3,7 +3,10 @@ import { useDispatch } from "react-redux";
 import { FaXmark } from "react-icons/fa6";
 import { toast } from "react-toastify";
 import { AppDispatch } from "../../components/Redux/store";
-import { assignUsersToEstate } from "../../components/Redux/estate/estateThunk";
+import {
+  assignUsersToEstate,
+  FailedEstateUser,
+} from "../../components/Redux/estate/estateThunk";
 
 interface AddEstateClientsModalProps {
   isOpen: boolean;
@@ -69,12 +72,14 @@ export default function AddEstateClientsModal({
   const dispatch = useDispatch<AppDispatch>();
   const [emailPaste, setEmailPaste] = useState("");
   const [assigning, setAssigning] = useState(false);
+  const [failedUsers, setFailedUsers] = useState<FailedEstateUser[]>([]);
 
   const parsedEmails = useMemo(() => parseEmails(emailPaste), [emailPaste]);
 
   const reset = () => {
     setEmailPaste("");
     setAssigning(false);
+    setFailedUsers([]);
   };
 
   const handleClose = () => {
@@ -101,11 +106,24 @@ export default function AddEstateClientsModal({
       ).unwrap();
 
       const summary = response.data?.summary;
-      toast.success(
-        summary
-          ? `Processed ${summary.total_processed}: ${summary.added} added, ${summary.failed} failed`
-          : response.message || "Clients added to estate",
-      );
+      const failures = response.data?.failed_users ?? [];
+      const message = summary
+        ? `Processed ${summary.total_processed}: ${summary.added} added, ${summary.failed} failed`
+        : response.message || "Clients added to estate";
+
+      if (failures.length > 0) {
+        setFailedUsers(failures);
+        if (summary && summary.added > 0) {
+          toast.warning(message);
+          onAssigned?.();
+        } else {
+          toast.error(message);
+        }
+        setAssigning(false);
+        return;
+      }
+
+      toast.success(message);
       onAssigned?.();
       reset();
       onClose();
@@ -167,7 +185,10 @@ export default function AddEstateClientsModal({
               </p>
               <textarea
                 value={emailPaste}
-                onChange={(event) => setEmailPaste(event.target.value)}
+                onChange={(event) => {
+                  setEmailPaste(event.target.value);
+                  if (failedUsers.length > 0) setFailedUsers([]);
+                }}
                 placeholder="Paste customer emails here..."
                 disabled={assigning}
                 className="w-full min-h-[330px] rounded-2xl bg-[#F6F6F8] p-4 text-sm outline-none resize-none disabled:opacity-60"
@@ -219,6 +240,27 @@ export default function AddEstateClientsModal({
             </section>
           </div>
         </div>
+
+        {failedUsers.length > 0 && (
+          <div className="px-6 md:px-8 pb-2">
+            <div className="rounded-2xl border border-[#F3C7C7] bg-[#FDECEC] p-4 max-h-40 overflow-y-auto">
+              <p className="font-[350] text-sm text-[#D70E0E]">
+                {failedUsers.length} client
+                {failedUsers.length === 1 ? "" : "s"} not added
+              </p>
+              <ul className="mt-2 space-y-1">
+                {failedUsers.map((user) => (
+                  <li
+                    key={`${user.input}-${user.reason}`}
+                    className="font-[325] text-xs text-dark break-all"
+                  >
+                    {user.input}: {user.reason}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
 
         <div className="px-6 md:px-8 py-5 border-t border-gray-100 bg-white flex flex-col sm:flex-row justify-end gap-3">
           <button

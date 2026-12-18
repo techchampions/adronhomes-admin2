@@ -230,6 +230,12 @@ export interface CreateEstateCommunityResponse {
   message: string;
 }
 
+export interface FailedEstateUser {
+  input: string;
+  user_id?: number;
+  reason: string;
+}
+
 export interface AssignEstateUsersResponse {
   success: boolean;
   message: string;
@@ -241,6 +247,7 @@ export interface AssignEstateUsersResponse {
       added: number;
       failed: number;
     };
+    failed_users: FailedEstateUser[];
     details: Record<string, string>;
   };
 }
@@ -420,12 +427,12 @@ export const deleteEstate = createAsyncThunk<
 
 export const removeUserFromEstate = createAsyncThunk<
   EstateMutationResponse,
-  { userId: number },
+  { userId: number; estateId: number },
   {
     state: RootState;
     rejectValue: ErrorResponse;
   }
->("estate/removeUserFromEstate", async ({ userId }, { rejectWithValue }) => {
+>("estate/removeUserFromEstate", async ({ userId, estateId }, { rejectWithValue }) => {
   const headers = getAuthHeaders();
 
   if (!headers) {
@@ -435,7 +442,7 @@ export const removeUserFromEstate = createAsyncThunk<
   try {
     const response = await api.delete<EstateMutationResponse>(
       `${BASE_URL}/api/admin/estates/user-delete/${userId}`,
-      { headers },
+      { headers, params: { estate_id: estateId } },
     );
     return response.data;
   } catch (error) {
