@@ -37,6 +37,8 @@ const SliderSettings = () => {
               description="Manage the content on the homepage slider"
               initialSliders={homeSlides}
               sliderType="home"
+              desktopResolution="1920 x 1080"
+              mobileResolution="1080 x 1350"
             />
           )}
           {isLoadingLogin ? (
@@ -47,7 +49,7 @@ const SliderSettings = () => {
               description="Manage the content on the login slider"
               initialSliders={loginSlides}
               sliderType="login"
-              desktopResolution="1080 x 1080"
+              desktopResolution="1080 x 1350"
               mobileResolution="1080 x 1080"
             />
           )}
@@ -60,8 +62,8 @@ const SliderSettings = () => {
               description="Manage the content on the user dashboard slider"
               initialSliders={dashSlides}
               sliderType="dashboard"
-              desktopResolution="360 x 1400"
-              mobileResolution="480 x 1080"
+              desktopResolution="1920 x 360"
+              mobileResolution="1080 x 540"
             />
           )}
           {isLoadingCareer ? (
